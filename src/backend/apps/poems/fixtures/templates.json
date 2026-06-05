@@ -1,0 +1,302 @@
+[
+  {
+    "model": "poems.template",
+    "pk": "00000000-0000-0000-0000-000000000001",
+    "fields": {
+      "occasion": "gift",
+      "title": "Birthday Gift",
+      "is_active": true,
+      "questions": [
+        {"key": "recipient", "label": "Who is this gift for?", "placeholder": "e.g. Anna, my best friend"},
+        {"key": "occasion", "label": "What is the occasion?", "placeholder": "e.g. 30th birthday"},
+        {"key": "memory", "label": "Share a special memory together", "placeholder": "e.g. When we got lost in Rome...", "multiline": true},
+        {"key": "traits", "label": "What makes this person special?", "placeholder": "e.g. Always laughing, incredibly kind"}
+      ]
+    }
+  },
+  {
+    "model": "poems.template",
+    "pk": "00000000-0000-0000-0000-000000000002",
+    "fields": {
+      "occasion": "gift",
+      "title": "Graduation Song",
+      "is_active": true,
+      "questions": [
+        {"key": "recipient", "label": "Who just graduated?", "placeholder": "e.g. My daughter Maria"},
+        {"key": "journey", "label": "Describe their journey", "placeholder": "e.g. Five hard years of med school...", "multiline": true},
+        {"key": "proud", "label": "What are you most proud of?", "placeholder": "e.g. She never gave up"},
+        {"key": "future", "label": "What do you wish for their future?", "placeholder": "e.g. Happiness and success"}
+      ]
+    }
+  },
+  {
+    "model": "poems.template",
+    "pk": "00000000-0000-0000-0000-000000000003",
+    "fields": {
+      "occasion": "gift",
+      "title": "Wedding Gift",
+      "is_active": true,
+      "questions": [
+        {"key": "couple", "label": "Who are the happy couple?", "placeholder": "e.g. Tom and Sarah"},
+        {"key": "story", "label": "How did they meet?", "placeholder": "e.g. They met at a coffee shop in 2019", "multiline": true},
+        {"key": "quality", "label": "What do you love about them together?", "placeholder": "e.g. They bring out the best in each other"},
+        {"key": "wish", "label": "What do you wish them?", "placeholder": "e.g. A lifetime of laughter and adventure"}
+      ]
+    }
+  },
+  {
+    "model": "poems.template",
+    "pk": "00000000-0000-0000-0000-000000000004",
+    "fields": {
+      "occasion": "gift",
+      "title": "New Baby",
+      "is_active": true,
+      "questions": [
+        {"key": "baby", "label": "What is the baby's name?", "placeholder": "e.g. Little Oliver"},
+        {"key": "parents", "label": "Who are the parents?", "placeholder": "e.g. My brother and his wife"},
+        {"key": "feeling", "label": "How does the arrival make you feel?", "placeholder": "e.g. Overwhelmed with joy", "multiline": true},
+        {"key": "wish", "label": "What do you wish for this child?", "placeholder": "e.g. Curiosity and kindness"}
+      ]
+    }
+  },
+  {
+    "model": "poems.template",
+    "pk": "00000000-0000-0000-0000-000000000005",
+    "fields": {
+      "occasion": "gift",
+      "title": "Retirement Song",
+      "is_active": true,
+      "questions": [
+        {"key": "recipient", "label": "Who is retiring?", "placeholder": "e.g. My dad, after 35 years"},
+        {"key": "work", "label": "What did they do and what did it mean?", "placeholder": "e.g. He built houses, made families feel at home", "multiline": true},
+        {"key": "memory", "label": "A favourite memory of them at work", "placeholder": "e.g. He always whistled while working"},
+        {"key": "next", "label": "What awaits them in retirement?", "placeholder": "e.g. Fishing, grandchildren, morning coffee"}
+      ]
+    }
+  },
+  {
+    "model": "poems.template",
+    "pk": "00000000-0000-0000-0000-000000000006",
+    "fields": {
+      "occasion": "apology",
+      "title": "I'm Sorry",
+      "is_active": true,
+      "questions": [
+        {"key": "recipient", "label": "Who are you apologizing to?", "placeholder": "e.g. My sister"},
+        {"key": "situation", "label": "What happened?", "placeholder": "e.g. I said something I didn't mean...", "multiline": true},
+        {"key": "feeling", "label": "How do you feel about it now?", "placeholder": "e.g. I feel terrible and ashamed"},
+        {"key": "promise", "label": "What do you promise going forward?", "placeholder": "e.g. I will always listen first"}
+      ]
+    }
+  },
+  {
+    "model": "poems.template",
+    "pk": "00000000-0000-0000-0000-000000000007",
+    "fields": {
+      "occasion": "apology",
+      "title": "Missed Something Important",
+      "is_active": true,
+      "questions": [
+        {"key": "recipient", "label": "Who did you let down?", "placeholder": "e.g. My best friend"},
+        {"key": "event", "label": "What did you miss?", "placeholder": "e.g. Their graduation ceremony"},
+        {"key": "reason", "label": "What was the reason? (be honest)", "placeholder": "e.g. I prioritised work over them", "multiline": true},
+        {"key": "makeUp", "label": "How do you want to make it up?", "placeholder": "e.g. I want to celebrate together now"}
+      ]
+    }
+  },
+  {
+    "model": "poems.template",
+    "pk": "00000000-0000-0000-0000-000000000008",
+    "fields": {
+      "occasion": "apology",
+      "title": "Relationship Apology",
+      "is_active": true,
+      "questions": [
+        {"key": "recipient", "label": "Who is this for?", "placeholder": "e.g. My partner"},
+        {"key": "hurt", "label": "What did you do that caused hurt?", "placeholder": "e.g. I wasn't there when they needed me", "multiline": true},
+        {"key": "understand", "label": "What do you understand now that you didn't then?", "placeholder": "e.g. That being present matters more than being right"},
+        {"key": "future", "label": "What do you want for you both?", "placeholder": "e.g. To rebuild trust and grow together"}
+      ]
+    }
+  },
+  {
+    "model": "poems.template",
+    "pk": "00000000-0000-0000-0000-000000000009",
+    "fields": {
+      "occasion": "apology",
+      "title": "Family Apology",
+      "is_active": true,
+      "questions": [
+        {"key": "recipient", "label": "Which family member?", "placeholder": "e.g. My mum"},
+        {"key": "distance", "label": "What created distance between you?", "placeholder": "e.g. Years of not calling, not visiting", "multiline": true},
+        {"key": "miss", "label": "What do you miss about them?", "placeholder": "e.g. Sunday dinners and her laugh"},
+        {"key": "hope", "label": "What do you hope for?", "placeholder": "e.g. A fresh start, more time together"}
+      ]
+    }
+  },
+  {
+    "model": "poems.template",
+    "pk": "00000000-0000-0000-0000-000000000010",
+    "fields": {
+      "occasion": "apology",
+      "title": "Friendship Apology",
+      "is_active": true,
+      "questions": [
+        {"key": "recipient", "label": "Who is your friend?", "placeholder": "e.g. My oldest friend, Kris"},
+        {"key": "drift", "label": "How did you drift apart or hurt them?", "placeholder": "e.g. I stopped showing up when life got hard", "multiline": true},
+        {"key": "value", "label": "What does this friendship mean to you?", "placeholder": "e.g. They've known me since childhood"},
+        {"key": "restart", "label": "What would restarting look like?", "placeholder": "e.g. Coffee every week, no excuses"}
+      ]
+    }
+  },
+  {
+    "model": "poems.template",
+    "pk": "00000000-0000-0000-0000-000000000011",
+    "fields": {
+      "occasion": "confession",
+      "title": "Secret Admirer",
+      "is_active": true,
+      "questions": [
+        {"key": "recipient", "label": "Who is this person to you?", "placeholder": "e.g. Someone I see every day at work"},
+        {"key": "feeling", "label": "What do you feel when you see them?", "placeholder": "e.g. My heart races and I lose my words", "multiline": true},
+        {"key": "moment", "label": "A moment that made you fall for them", "placeholder": "e.g. When they helped a stranger on the street"},
+        {"key": "hope", "label": "What do you hope happens?", "placeholder": "e.g. That they feel the same"}
+      ]
+    }
+  },
+  {
+    "model": "poems.template",
+    "pk": "00000000-0000-0000-0000-000000000012",
+    "fields": {
+      "occasion": "confession",
+      "title": "Long-Time Love",
+      "is_active": true,
+      "questions": [
+        {"key": "recipient", "label": "Who is this for?", "placeholder": "e.g. My partner of 5 years"},
+        {"key": "moment", "label": "When did you first realise you loved them?", "placeholder": "e.g. When they stayed up all night with me", "multiline": true},
+        {"key": "grow", "label": "How has your love grown over time?", "placeholder": "e.g. It's quieter now but so much deeper"},
+        {"key": "promise", "label": "What do you want to say today?", "placeholder": "e.g. I choose you every single day"}
+      ]
+    }
+  },
+  {
+    "model": "poems.template",
+    "pk": "00000000-0000-0000-0000-000000000013",
+    "fields": {
+      "occasion": "confession",
+      "title": "I Never Said It Out Loud",
+      "is_active": true,
+      "questions": [
+        {"key": "recipient", "label": "Who have you never told?", "placeholder": "e.g. My best friend"},
+        {"key": "why", "label": "Why haven't you said it before?", "placeholder": "e.g. I was afraid it would change everything", "multiline": true},
+        {"key": "feeling", "label": "What exactly do you feel?", "placeholder": "e.g. Warmth, safety, admiration"},
+        {"key": "ready", "label": "What made you ready to say it now?", "placeholder": "e.g. Life is too short to stay silent"}
+      ]
+    }
+  },
+  {
+    "model": "poems.template",
+    "pk": "00000000-0000-0000-0000-000000000014",
+    "fields": {
+      "occasion": "confession",
+      "title": "Rekindling Old Feelings",
+      "is_active": true,
+      "questions": [
+        {"key": "recipient", "label": "Who is this person?", "placeholder": "e.g. Someone from my past"},
+        {"key": "history", "label": "What is your history together?", "placeholder": "e.g. We dated briefly 10 years ago", "multiline": true},
+        {"key": "now", "label": "What do you feel now that you've reconnected?", "placeholder": "e.g. Like no time has passed at all"},
+        {"key": "courage", "label": "What gives you courage to say this?", "placeholder": "e.g. I don't want to wonder what if"}
+      ]
+    }
+  },
+  {
+    "model": "poems.template",
+    "pk": "00000000-0000-0000-0000-000000000015",
+    "fields": {
+      "occasion": "confession",
+      "title": "Gratitude Confession",
+      "is_active": true,
+      "questions": [
+        {"key": "recipient", "label": "Who changed your life?", "placeholder": "e.g. My mentor, my teacher, my coach"},
+        {"key": "impact", "label": "How did they change you?", "placeholder": "e.g. They believed in me when I didn't", "multiline": true},
+        {"key": "never", "label": "What did you never properly say to them?", "placeholder": "e.g. Thank you for not giving up on me"},
+        {"key": "now", "label": "Where are you now because of them?", "placeholder": "e.g. Running my own business"}
+      ]
+    }
+  },
+  {
+    "model": "poems.template",
+    "pk": "00000000-0000-0000-0000-000000000016",
+    "fields": {
+      "occasion": "other",
+      "title": "Farewell Song",
+      "is_active": true,
+      "questions": [
+        {"key": "recipient", "label": "Who is leaving?", "placeholder": "e.g. Our colleague moving to another country"},
+        {"key": "together", "label": "What did you experience together?", "placeholder": "e.g. Three years of crazy deadlines and laughter", "multiline": true},
+        {"key": "miss", "label": "What will you miss most?", "placeholder": "e.g. Their awful jokes every Monday"},
+        {"key": "wish", "label": "What do you wish them?", "placeholder": "e.g. Every adventure they've dreamed of"}
+      ]
+    }
+  },
+  {
+    "model": "poems.template",
+    "pk": "00000000-0000-0000-0000-000000000017",
+    "fields": {
+      "occasion": "other",
+      "title": "Team Celebration",
+      "is_active": true,
+      "questions": [
+        {"key": "team", "label": "Who is this song for?", "placeholder": "e.g. Our whole development team"},
+        {"key": "achievement", "label": "What did you achieve together?", "placeholder": "e.g. We launched the product after 18 months", "multiline": true},
+        {"key": "hard", "label": "What was the hardest moment?", "placeholder": "e.g. When everything crashed two days before launch"},
+        {"key": "proud", "label": "What are you most proud of?", "placeholder": "e.g. Nobody quit, everyone stepped up"}
+      ]
+    }
+  },
+  {
+    "model": "poems.template",
+    "pk": "00000000-0000-0000-0000-000000000018",
+    "fields": {
+      "occasion": "other",
+      "title": "In Memory Of",
+      "is_active": true,
+      "questions": [
+        {"key": "person", "label": "Who is this in memory of?", "placeholder": "e.g. My grandfather"},
+        {"key": "remember", "label": "What do you remember most about them?", "placeholder": "e.g. His hands, always busy making something", "multiline": true},
+        {"key": "lesson", "label": "What did they teach you?", "placeholder": "e.g. That patience is a form of love"},
+        {"key": "carry", "label": "What do you carry forward from them?", "placeholder": "e.g. His laugh, his stubbornness, his warmth"}
+      ]
+    }
+  },
+  {
+    "model": "poems.template",
+    "pk": "00000000-0000-0000-0000-000000000019",
+    "fields": {
+      "occasion": "other",
+      "title": "Personal Milestone",
+      "is_active": true,
+      "questions": [
+        {"key": "milestone", "label": "What milestone have you reached?", "placeholder": "e.g. One year sober, finishing a marathon"},
+        {"key": "journey", "label": "Describe the journey to get here", "placeholder": "e.g. It started with one small decision...", "multiline": true},
+        {"key": "hard", "label": "What was hardest to overcome?", "placeholder": "e.g. My own doubt more than anything else"},
+        {"key": "forward", "label": "What does this milestone open up for you?", "placeholder": "e.g. The belief that I can do anything"}
+      ]
+    }
+  },
+  {
+    "model": "poems.template",
+    "pk": "00000000-0000-0000-0000-000000000020",
+    "fields": {
+      "occasion": "other",
+      "title": "Just Because",
+      "is_active": true,
+      "questions": [
+        {"key": "recipient", "label": "Who is this for?", "placeholder": "e.g. My mum, my friend, myself"},
+        {"key": "why", "label": "Why did you want to create this song?", "placeholder": "e.g. Just to say I'm thinking of them", "multiline": true},
+        {"key": "feel", "label": "What feeling do you want the song to carry?", "placeholder": "e.g. Warmth, nostalgia, joy"},
+        {"key": "message", "label": "If you could say one thing, what would it be?", "placeholder": "e.g. I'm glad you exist"}
+      ]
+    }
+  }
+]

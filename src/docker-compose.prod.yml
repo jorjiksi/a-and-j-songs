@@ -1,0 +1,44 @@
+services:
+  api:
+    restart: always
+    environment:
+      DJANGO_DEBUG: "False"
+
+  worker:
+    restart: always
+
+  flower:
+    restart: always
+
+  frontend:
+    command: sh -c "npm run build && npm run start"
+    restart: always
+
+  nginx:
+    build:
+      context: ./nginx
+      dockerfile: Dockerfile.prod
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - static_files:/static:ro
+      - certbot_www:/var/www/certbot:ro
+      - certbot_conf:/etc/letsencrypt:ro
+    restart: always
+
+  certbot:
+    image: certbot/certbot
+    volumes:
+      - certbot_www:/var/www/certbot
+      - certbot_conf:/etc/letsencrypt
+    entrypoint: >
+      sh -c "trap exit TERM;
+             while :; do
+               certbot renew --webroot -w /var/www/certbot;
+               sleep 12h & wait $${!};
+             done"
+
+volumes:
+  certbot_www:
+  certbot_conf:

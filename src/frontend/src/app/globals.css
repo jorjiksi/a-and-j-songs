@@ -1,0 +1,47 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body {
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: linear-gradient(160deg, #1a1a4e 0%, #1e2d6b 25%, #1e3580 45%, #2a5298 65%, #ffffff 100%);
+  background-attachment: fixed;
+  background-size: cover;
+}
+
+.text-logo-gradient {
+  background: linear-gradient(180deg, #ffffff 0%, #e8efff 20%, #c0d4ff 45%, #7ba4ff 70%, #4a7aff 85%, #2040cc 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.text-btn-gradient {
+  background: linear-gradient(180deg, #ffffff 0%, #c8d8ff 40%, #7ba4ff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+@keyframes twinkle {
+  from { opacity: 0.1; transform: scale(1); }
+  to   { opacity: 0.85; transform: scale(1.4); }
+}
+
+@keyframes waveBar {
+  from { height: 5px; }
+  to   { height: var(--wave-h, 20px); }
+}
+
+.wave-bar {
+  width: 3px;
+  border-radius: 2px;
+  opacity: 0.65;
+  background: linear-gradient(180deg, #a0c0ff, #4a7aff);
+  animation: waveBar var(--wave-d, 1s) ease-in-out var(--wave-delay, 0s) infinite alternate;
+}
