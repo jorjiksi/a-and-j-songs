@@ -31,6 +31,10 @@ def upload_poem(request):
         word_count=word_count,
     )
 
+    # Create order so songs appear in My orders
+    from apps.orders.models import Order
+    order = Order.objects.create(user=request.user, tariff=1, poem=poem, status="paid")
+
     for i in range(1, 3):
         Song.objects.create(poem=poem, variant_number=i, status="pending")
 
@@ -150,6 +154,13 @@ def approve_poem(request, poem_id):
         poem.text = new_text
         poem.word_count = len(new_text.split())
         poem.save(update_fields=["text", "word_count"])
+
+    # Create order so songs appear in My orders
+    from apps.orders.models import Order
+    order, _ = Order.objects.get_or_create(
+        user=request.user, poem=poem,
+        defaults={"tariff": 2, "status": "paid"}
+    )
 
     # Create pending songs
     from apps.songs.models import Song

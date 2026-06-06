@@ -1,7 +1,5 @@
 import Link from "next/link";
 import Stars from "@/components/Stars";
-import BtnPrimary from "@/components/BtnPrimary";
-import BtnSecondary from "@/components/BtnSecondary";
 
 export default function CreatePage() {
   return (
@@ -24,11 +22,12 @@ export default function CreatePage() {
           Choose how you want to create your song
         </p>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-          {/* Tariff 1 */}
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
+
+          {/* Tariff 1 — My Lyrics */}
           <Link href="/create/upload">
             <div
-              className="flex flex-col gap-4 rounded-2xl p-7 cursor-pointer transition-transform hover:-translate-y-1"
+              className="flex flex-col gap-4 rounded-2xl p-7 cursor-pointer transition-transform hover:-translate-y-1 h-full"
               style={{
                 background: "rgba(255,255,255,0.07)",
                 border: "1px solid rgba(255,255,255,0.15)",
@@ -58,10 +57,10 @@ export default function CreatePage() {
             </div>
           </Link>
 
-          {/* Tariff 2 */}
+          {/* Tariff 2 — AI Poet */}
           <Link href="/create/ai">
             <div
-              className="flex flex-col gap-4 rounded-2xl p-7 cursor-pointer transition-transform hover:-translate-y-1"
+              className="flex flex-col gap-4 rounded-2xl p-7 cursor-pointer transition-transform hover:-translate-y-1 h-full"
               style={{
                 background: "rgba(255,255,255,0.07)",
                 border: "1px solid rgba(255,255,255,0.15)",
@@ -90,6 +89,40 @@ export default function CreatePage() {
               </div>
             </div>
           </Link>
+
+          {/* Tariff 3/4 — Live Poet */}
+          <Link href="/create/poet">
+            <div
+              className="flex flex-col gap-4 rounded-2xl p-7 cursor-pointer transition-transform hover:-translate-y-1 h-full"
+              style={{
+                background: "rgba(255,255,255,0.07)",
+                border: "1px solid rgba(255,255,255,0.15)",
+                backdropFilter: "blur(16px)",
+                boxShadow: "0 4px 24px rgba(0,0,0,0.2)",
+              }}
+            >
+              <span className="text-4xl">🖋️</span>
+              <div>
+                <h2 className="text-lg font-bold text-white mb-1">Live Poet</h2>
+                <p className="text-sm" style={{ color: "rgba(255,255,255,0.5)" }}>
+                  A real human poet writes your lyrics. Deeper, more personal.
+                </p>
+              </div>
+              <div className="mt-auto">
+                <span
+                  className="text-xs font-semibold px-3 py-1 rounded-full"
+                  style={{
+                    background: "rgba(120,80,255,0.2)",
+                    border: "1px solid rgba(120,80,255,0.4)",
+                    color: "rgba(180,150,255,1)",
+                  }}
+                >
+                  from $15 · 24–72h
+                </span>
+              </div>
+            </div>
+          </Link>
+
         </div>
       </div>
     </div>
