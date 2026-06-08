@@ -1,66 +1,65 @@
-# Phase 2 — MVP: Tariffs 0, 1, 2 + Deploy
+# Phase 2 — MVP: Tariffs 0, 1, 2 + Frontend
 
 ## What was built
 
 Full backend for the first three tariffs, auth system, background task pipeline,
-CI workflow, and production deploy config.
+CI workflow, production deploy config, and complete frontend across 5 subphases.
 
 ---
 
-## New Files
+## Subphases
 
-```
-backend/
-├── apps/
-│   ├── core/management/commands/
-│   │   └── wait_for_db.py        # Polls DB until available on startup
-│   ├── users/
-│   │   ├── tokens.py             # JWT create/decode helpers
-│   │   ├── authentication.py     # DRF auth backend — reads JWT from cookie
-│   │   ├── views.py              # google_login, token_refresh, logout, me
-│   │   └── urls.py               # /api/auth/*
-│   ├── catalog/
-│   │   ├── serializers.py
-│   │   ├── views.py              # catalog_list, catalog_detail
-│   │   └── urls.py               # /api/catalog/*
-│   ├── poems/
-│   │   ├── claude_client.py      # Claude API wrapper with mock mode
-│   │   ├── tasks.py              # generate_poem_task (Celery)
-│   │   ├── serializers.py
-│   │   ├── views.py              # upload_poem, template_list, submit_questionnaire, job_status
-│   │   └── urls.py               # /api/poems/*, /api/templates/*, /api/questionnaires/*
-│   ├── songs/
-│   │   ├── suno.py               # Suno API client with mock mode
-│   │   ├── tasks.py              # generate_songs_task (Celery)
-│   │   └── storage.py            # MinIO presigned URL helper
-│   └── orders/
-│       ├── serializers.py
-│       ├── views.py              # order_list, create_order, order_detail, pay_order
-│       └── urls.py               # /api/orders/*
-├── tests/
-│   ├── test_auth.py              # 10 tests
-│   ├── test_orders.py            # 6 tests
-│   └── test_poems.py             # 8 tests
-docker-compose.prod.yml           # Production compose override
-nginx/
-├── nginx.prod.conf               # SSL + HTTP→HTTPS redirect
-└── Dockerfile.prod
-.github/workflows/ci.yml          # GitHub Actions CI
-```
+### 2.1 — Dev Login + Layout Shell ✅
+- `Navbar` with home icon, nav links, login/logout
+- Homepage with 3D logo, animated waveform, CTA buttons
+- `/login` page with dev-login form (email only, debug mode)
+- `src/lib/auth.ts` — `getMe()` helper
+
+### 2.2 — Catalog Page (Tariff 0) ✅
+- `/catalog` — grid of catalog songs with audio player
+- `CatalogCard` — title, description, price, Buy/Download button
+- `AudioPlayer` — HTML5 player with play/pause and progress bar
+- Free songs: green badge + Download button
+- Paid songs: Buy button → order created → redirect to `/orders`
+- MinIO proxied via Nginx at `/media/` to avoid CORS
+
+### 2.3 — Upload Lyrics (Tariff 1) ✅
+- `/create` — three-card selector (My Lyrics / AI Poet / Live Poet)
+- `/create/upload` — textarea with word counter, submit
+- `/jobs/[jobId]` — polling page with countdown timer and progress bar
+- `SongCard` — variant number, audio player, download button
+- Auto-creates `Order` (status=paid) on submit
+
+### 2.4 — AI Poet (Tariff 2) ✅
+- `/create/ai` — occasion selector from templates
+- `QuestionnaireForm` — renders questions from template JSON
+- After submit: poem generated → shown to user for approval/editing
+- User approves poem → song generation triggered
+- Local model fallback banner when Claude + OpenAI both fail
+- 20 fixtures loaded automatically on startup (5 per occasion)
+- Claude → OpenAI → local model fallback chain
+
+### 2.5 — Personal Account + Live Poet placeholder ✅
+- `/orders` — order history with auth guard
+- `OrderCard` — tariff author label, payment status, date+time, songs with player + download
+- Empty state with "Create your first song" CTA
+- `/create/poet` — "Coming soon" page with alternative options
+- Order auto-created for tariff 1 (on upload) and tariff 2 (on poem approve)
 
 ---
 
-## API Endpoints
+## Backend API Endpoints
 
 ### Auth
 | Method | URL | Auth | Description |
 |--------|-----|------|-------------|
 | POST | `/api/auth/google/` | — | Exchange Google ID token for JWT cookies |
+| POST | `/api/auth/dev-login/` | — | Dev-only login by email (DEBUG=True only) |
 | POST | `/api/auth/refresh/` | cookie | Issue new access token |
 | POST | `/api/auth/logout/` | ✓ | Clear auth cookies |
 | GET | `/api/auth/me/` | ✓ | Current user profile |
 
-### Catalog (Tariff 0)
+### Catalog
 | Method | URL | Auth | Description |
 |--------|-----|------|-------------|
 | GET | `/api/catalog/` | — | List active catalog songs |
@@ -69,136 +68,109 @@ nginx/
 ### Poems & Questionnaires
 | Method | URL | Auth | Description |
 |--------|-----|------|-------------|
-| POST | `/api/poems/upload/` | ✓ | Tariff 1 — upload own lyrics, trigger generation |
-| GET | `/api/templates/` | — | List questionnaire templates |
-| POST | `/api/questionnaires/` | ✓ | Tariff 2 — submit questionnaire, trigger AI poem + songs |
-| GET | `/api/jobs/<id>/` | ✓ | Poll background job status |
+| POST | `/api/poems/upload/` | ✓ | Tariff 1 — upload lyrics, trigger generation |
+| POST | `/api/poems/<id>/approve/` | ✓ | Approve/edit AI poem, trigger song generation |
+| GET | `/api/templates/` | — | List questionnaire templates (random order) |
+| POST | `/api/questionnaires/` | ✓ | Submit questionnaire, trigger poem generation |
+| GET | `/api/jobs/<id>/` | ✓ | Poll job status (includes songs + poem_text) |
 
 ### Orders
 | Method | URL | Auth | Description |
 |--------|-----|------|-------------|
-| GET | `/api/orders/` | ✓ | List user's orders with songs + download URLs |
+| GET | `/api/orders/` | ✓ | List user's orders with songs + presigned URLs |
 | POST | `/api/orders/create/` | ✓ | Create order |
 | GET | `/api/orders/<id>/` | ✓ | Order detail |
-| POST | `/api/orders/<id>/pay/` | ✓ | Mark order paid (stub — replaced by Lemon Squeezy in phase 3) |
+| POST | `/api/orders/<id>/pay/` | ✓ | Mark order paid (stub — Lemon Squeezy in phase 3) |
 
 ---
 
-## Auth Flow
-
-1. Frontend gets Google ID token via Google Sign-In button
-2. Sends `POST /api/auth/google/` with `{"id_token": "..."}`
-3. Backend verifies token against `https://oauth2.googleapis.com/tokeninfo`
-4. Creates or updates `User` record
-5. Returns JWT access + refresh tokens as **httpOnly cookies**
-6. All subsequent requests send cookies automatically
-7. Access token expires in 60 min → frontend calls `POST /api/auth/refresh/`
-
----
-
-## Background Task Pipeline
+## AI Generation Pipeline
 
 ### Tariff 1 (own lyrics)
 ```
 POST /api/poems/upload/
-  → Poem created (source=user)
-  → Song records created (status=pending)
+  → Poem created (source=user) + Order created (tariff=1, paid)
+  → 2 Song records (status=pending)
   → Job created (generate_song)
-  → generate_songs_task.delay(job_id)
-      → SunoClient.generate(lyrics) — polls Suno API
-      → Song records updated (mp3_url, status=done)
+  → generate_songs_task.delay()
+      → SunoClient.generate(lyrics)
+      → Songs updated (mp3_url, status=done)
       → Job status=done
 ```
 
-### Tariff 2 (AI poet)
+### Tariff 2 (AI poet) — two-step
 ```
 POST /api/questionnaires/
-  → Questionnaire created
-  → Job created (generate_poem)
-  → generate_poem_task.delay(job_id)
-      → ClaudeClient.generate_poem(occasion, answers)
+  → Questionnaire created + Job created (generate_poem)
+  → generate_poem_task.delay()
+      → ClaudeClient.generate_poem()  ← fallback: OpenAI → local model
       → Poem created (source=ai)
-      → Job status=done
-      → generate_songs_task.delay(new_job_id)  ← chained
-          → SunoClient.generate(lyrics)
-          → Song records updated
-```
+      → Job status=done, poem_text returned
 
-Frontend polls `GET /api/jobs/<id>/` every 5–10 seconds to check status.
+User sees poem, edits if needed, clicks "Generate song"
 
----
-
-## Mock Mode
-
-Both external APIs support mock mode via env variables — **enabled by default in `.env`**:
-
-| Variable | Default | Effect |
-|---|---|---|
-| `SUNO_MOCK=True` | True | Returns fake MP3 URLs instantly, no API call |
-| `ANTHROPIC_MOCK=True` | True | Returns hardcoded poem text, no API call |
-
-To use real APIs: set keys in `.env` and flip flags to `False`:
-```
-SUNO_API_KEY=your-evolink-key
-SUNO_MOCK=False
-ANTHROPIC_API_KEY=your-anthropic-key
-ANTHROPIC_MOCK=False
+POST /api/poems/<id>/approve/
+  → Order created (tariff=2, paid)
+  → 2 Song records (status=pending)
+  → generate_songs_task.delay()
+      → SunoClient.generate(lyrics)
+      → Songs updated
 ```
 
 ---
 
-## New Environment Variables
+## AI Fallback Chain
 
 ```
-# Auth
-GOOGLE_CLIENT_ID=          # from Google Cloud Console
-GOOGLE_CLIENT_SECRET=      # (reserved for future server-side flow)
-JWT_SECRET_KEY=            # any random string, keep secret in prod
+Claude API → fail →
+  OpenAI GPT-4o-mini → fail (or key not set) →
+    Local model (placeholder text)
+```
+
+When local model is used, `is_local_model: true` is returned in job status.
+Frontend shows a yellow banner with "Order from a poet" and "Use my own lyrics" options.
+
+---
+
+## Frontend Components
+
+| Component | File | Purpose |
+|-----------|------|---------|
+| `Navbar` | components/Navbar.tsx | Top nav with auth state |
+| `Stars` | components/Stars.tsx | Animated star background |
+| `Waveform` | components/Waveform.tsx | Animated audio waveform |
+| `BtnPrimary` | components/BtnPrimary.tsx | 3D blue button |
+| `BtnSecondary` | components/BtnSecondary.tsx | 3D glass button |
+| `AudioPlayer` | components/AudioPlayer.tsx | HTML5 player with progress bar |
+| `CatalogCard` | components/CatalogCard.tsx | Song card for catalog |
+| `SongCard` | components/SongCard.tsx | Generated song with player + download |
+| `QuestionnaireForm` | components/QuestionnaireForm.tsx | Dynamic form from template JSON |
+| `OrderCard` | components/OrderCard.tsx | Order history card |
+
+---
+
+## New Environment Variables (Phase 2)
+
+```
+GOOGLE_CLIENT_ID=          # Google Cloud Console
+JWT_SECRET_KEY=            # Any random string
 JWT_ACCESS_TOKEN_EXPIRE_MINUTES=60
 JWT_REFRESH_TOKEN_EXPIRE_DAYS=30
-
-# Suno API (EvoLink)
-SUNO_API_KEY=
-SUNO_API_URL=https://api.evoapi.io
-SUNO_MOCK=True
-
-# Anthropic Claude API
-ANTHROPIC_API_KEY=
-ANTHROPIC_MOCK=True
+SUNO_API_KEY=              # EvoLink API key
+SUNO_MOCK=True             # False for real generation
+ANTHROPIC_API_KEY=         # Anthropic console
+ANTHROPIC_MOCK=True        # False for real generation
+OPENAI_API_KEY=            # Optional fallback
 ```
 
 ---
 
-## Technical Debt from Phase 1 — Done
+## Technical Debt (Phase 2 → Backlog)
 
-- [x] `wait_for_db` management command — replaces `|| true` in entrypoint.sh
-- [x] `LOGGING` in settings.py — JSON stdout format
-- [x] Flower service in docker-compose.yml — available at `http://localhost:5555`
-
----
-
-## CI/CD
-
-GitHub Actions workflow at `.github/workflows/ci.yml`:
-- Triggers on push to `main`/`develop` and PRs to `main`
-- Spins up postgres + redis services
-- Runs `python manage.py check` + `pytest tests/ -v`
-- All env vars set via `env:` block — no secrets needed for tests (mock mode)
-
----
-
-## Production Deploy
-
-```bash
-# On VPS (Hetzner/DigitalOcean):
-git clone <repo>
-cd <repo>
-cp .env.example .env   # fill in real keys + DJANGO_DEBUG=False + DJANGO_SECRET_KEY
-sudo docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --build
-```
-
-SSL via Let's Encrypt + certbot (auto-renew every 12h).
-Before first deploy: replace `YOUR_DOMAIN` in `nginx/nginx.prod.conf`.
+- Payment confirmation screen before generation (Lemon Squeezy in phase 3)
+- Download blocked until payment confirmed (phase 3)
+- MinIO bucket should be private with presigned URLs in production
+- `wait_for_db` ✅, structured logging ✅, Flower monitoring ✅
 
 ---
 
@@ -208,13 +180,13 @@ Before first deploy: replace `YOUR_DOMAIN` in `nginx/nginx.prod.conf`.
 sudo docker compose exec api pytest tests/ -v
 ```
 
-**38 tests total — 38 passing.**
+**38 tests — 38 passing.**
 
 | File | Tests | Coverage |
 |------|-------|---------|
 | test_health.py | 1 | Healthcheck endpoint |
 | test_models.py | 14 | All 13 models, constraints, defaults |
-| test_auth.py | 10 | JWT tokens, Google login (mocked), refresh, logout |
+| test_auth.py | 10 | JWT tokens, Google login (mocked), refresh, logout, dev-login |
 | test_orders.py | 6 | Catalog, order create/pay, auth guards |
 | test_poems.py | 8 | Upload, questionnaire, job status, Celery tasks |
 
@@ -222,21 +194,27 @@ sudo docker compose exec api pytest tests/ -v
 
 ## Phase 2 Checklist
 
-- [x] `wait_for_db` command — clean startup without race conditions
-- [x] Structured JSON logging to stdout
-- [x] Flower at `:5555` for Celery monitoring
-- [x] Google OAuth 2.0 — verify ID token, create/update user
-- [x] JWT in httpOnly cookies — access + refresh tokens
-- [x] `JWTCookieAuthentication` DRF backend
-- [x] Catalog API — public, paginated list
-- [x] Poem upload API (tariff 1) — triggers song generation
-- [x] Questionnaire API (tariff 2) — triggers poem + song generation
-- [x] Claude API client with mock mode
-- [x] Suno API client with mock mode
-- [x] Celery tasks: `generate_poem_task`, `generate_songs_task`
-- [x] Job status polling endpoint
-- [x] Orders API — create, list, detail, pay (stub)
-- [x] MinIO presigned URL for MP3 download
+- [x] Technical debt from phase 1: wait_for_db, logging, Flower
+- [x] Google OAuth 2.0 + JWT in httpOnly cookies
+- [x] Dev-login endpoint (DEBUG=True only)
+- [x] Catalog API + CatalogCard with audio player
+- [x] Poem upload (tariff 1) + song generation pipeline
+- [x] Questionnaire (tariff 2) + AI poem generation
+- [x] Claude → OpenAI → local model fallback chain
+- [x] Poem approval flow before song generation
+- [x] 20 questionnaire templates auto-loaded on startup
+- [x] Job status polling with countdown timer
+- [x] Orders API with presigned MP3 URLs
+- [x] Auto-create Order on tariff 1 upload and tariff 2 approve
 - [x] GitHub Actions CI workflow
-- [x] `docker-compose.prod.yml` + Nginx SSL config
+- [x] docker-compose.prod.yml + Nginx SSL config
+- [x] Homepage redesign (3D logo, stars, waveform, 3D buttons)
+- [x] /catalog page with audio player and free/paid logic
+- [x] /create — 3-card selector (My Lyrics, AI Poet, Live Poet)
+- [x] /create/upload — lyrics textarea with word counter
+- [x] /create/ai — occasion selector + questionnaire form
+- [x] /create/poet — coming soon with alternatives
+- [x] /jobs/[id] — polling page with countdown + poem approval UI
+- [x] /orders — order history with player, download, tariff labels
+- [x] /login — dev login form
 - [x] 38 tests passing
