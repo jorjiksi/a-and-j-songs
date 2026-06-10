@@ -13,6 +13,12 @@ logger = logging.getLogger(__name__)
 
 TARIFF_PRICES = {0: "1.00", 1: "4.00", 2: "6.00"}
 
+TARIFF_INFO = {
+    0: {"name": "Catalog Song",  "price": "1.00", "duration": "Instant"},
+    1: {"name": "My Lyrics",     "price": "4.00", "duration": "~15 min"},
+    2: {"name": "AI Poet",       "price": "6.00", "duration": "~20 min"},
+}
+
 
 @api_view(["GET"])
 @permission_classes([IsAuthenticated])
@@ -84,3 +90,12 @@ def pay_order(request, order_id):
     )
 
     return Response(OrderSerializer(order).data)
+
+
+@api_view(["GET"])
+@permission_classes([IsAuthenticated])
+def tariff_info(request, tariff):
+    """Return pricing info for a tariff — used on payment confirmation screen."""
+    if tariff not in TARIFF_INFO:
+        return Response({"detail": "Unknown tariff"}, status=400)
+    return Response(TARIFF_INFO[tariff])

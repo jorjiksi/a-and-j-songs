@@ -290,7 +290,7 @@ export default function JobPage() {
         {done && isSongJob && songs.length > 0 && (
           <div className="flex flex-col gap-3 mb-8">
             {songs.map((song) => (
-              <SongCard key={song.id} song={song} />
+              <SongCard key={song.id} song={song} isPaid={true} />
             ))}
           </div>
         )}

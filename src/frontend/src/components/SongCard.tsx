@@ -7,7 +7,14 @@ interface Song {
   download_url: string | null;
 }
 
-export default function SongCard({ song }: { song: Song }) {
+interface Props {
+  song: Song;
+  isPaid?: boolean;
+}
+
+export default function SongCard({ song, isPaid = true }: Props) {
+  const canDownload = isPaid && song.status === "done" && song.download_url;
+
   return (
     <div
       className="flex flex-col rounded-2xl px-5 py-4 gap-3"
@@ -37,23 +44,36 @@ export default function SongCard({ song }: { song: Song }) {
           </div>
         </div>
 
-        {song.status === "done" && song.download_url ? (
-          <a
-            href={song.download_url}
-            download
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center gap-2 rounded-xl px-4 py-2 transition-transform hover:-translate-y-0.5 active:translate-y-0.5 flex-shrink-0"
-            style={{
-              background: "linear-gradient(135deg, #2a55e8 0%, #102caa 100%)",
-              boxShadow: "0 1px 0 rgba(255,255,255,0.2) inset, 0 4px 12px rgba(30,70,220,0.4), 0 3px 0 #0c1e80",
-            }}
-          >
-            <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
-              <path d="M6.5 1v7M3.5 6l3 3 3-3M1.5 11h10" stroke="white" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-            </svg>
-            <span className="text-btn-gradient text-sm font-bold">Download</span>
-          </a>
+        {song.status === "done" ? (
+          canDownload ? (
+            <a
+              href={song.download_url!}
+              download
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-2 rounded-xl px-4 py-2 transition-transform hover:-translate-y-0.5 active:translate-y-0.5"
+              style={{
+                background: "linear-gradient(135deg, #2a55e8 0%, #102caa 100%)",
+                boxShadow: "0 1px 0 rgba(255,255,255,0.2) inset, 0 4px 12px rgba(30,70,220,0.4), 0 3px 0 #0c1e80",
+              }}
+            >
+              <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+                <path d="M6.5 1v7M3.5 6l3 3 3-3M1.5 11h10" stroke="white" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+              </svg>
+              <span className="text-btn-gradient text-sm font-bold">Download</span>
+            </a>
+          ) : (
+            <span
+              className="text-xs px-3 py-1.5 rounded-xl"
+              style={{
+                background: "rgba(255,200,50,0.1)",
+                border: "1px solid rgba(255,200,50,0.2)",
+                color: "rgba(255,220,120,0.8)",
+              }}
+            >
+              Pay to download
+            </span>
+          )
         ) : song.status === "failed" ? (
           <span className="text-sm" style={{ color: "rgba(255,100,100,0.8)" }}>Failed</span>
         ) : (
@@ -64,7 +84,7 @@ export default function SongCard({ song }: { song: Song }) {
         )}
       </div>
 
-      {/* Audio player — only when done and url available */}
+      {/* Audio player — always available for listening */}
       {song.status === "done" && song.download_url && (
         <AudioPlayer url={song.download_url} />
       )}

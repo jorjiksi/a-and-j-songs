@@ -6,6 +6,7 @@ import { api } from "@/lib/api";
 import Stars from "@/components/Stars";
 import BtnPrimary from "@/components/BtnPrimary";
 import BtnSecondary from "@/components/BtnSecondary";
+import ConfirmPayment from "@/components/ConfirmPayment";
 import Link from "next/link";
 
 export default function UploadPage() {
@@ -16,13 +17,19 @@ export default function UploadPage() {
 
   const wordCount = text.trim() ? text.trim().split(/\s+/).length : 0;
 
-  async function handleSubmit(e: React.FormEvent) {
+  const [showConfirm, setShowConfirm] = useState(false);
+
+  function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     if (text.trim().length < 10) {
       setError("Please enter at least 10 characters.");
       return;
     }
     setError("");
+    setShowConfirm(true);
+  }
+
+  async function handleConfirm() {
     setLoading(true);
     try {
       const data = await api.post<{ poem_id: string; job_id: string }>("/poems/upload/", { text });
@@ -32,6 +39,7 @@ export default function UploadPage() {
         router.push("/login");
       } else {
         setError("Something went wrong. Please try again.");
+        setShowConfirm(false);
       }
     } finally {
       setLoading(false);
@@ -71,7 +79,19 @@ export default function UploadPage() {
           Paste your poem or lyrics below. We'll generate 2 song variants in ~15 minutes.
         </p>
 
-        <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+        {showConfirm && (
+          <ConfirmPayment
+            tariff={1}
+            name="My Lyrics"
+            price="$4.00"
+            duration="~15 min"
+            onConfirm={handleConfirm}
+            onCancel={() => setShowConfirm(false)}
+            loading={loading}
+          />
+        )}
+
+        <form onSubmit={handleSubmit} className="flex flex-col gap-4" style={{ display: showConfirm ? "none" : "flex" }}>
           <div className="relative">
             <textarea
               value={text}

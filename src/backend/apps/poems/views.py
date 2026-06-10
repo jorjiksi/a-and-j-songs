@@ -1,3 +1,4 @@
+from django.db.models import F
 import logging
 from rest_framework.decorators import api_view, permission_classes
 from rest_framework.permissions import IsAuthenticated, AllowAny
@@ -72,6 +73,9 @@ def submit_questionnaire(request):
         user=request.user,
         template=template,
         answers=answers,
+    )
+    Template.objects.filter(id=template_id).update(
+        usage_count=F("usage_count") + 1
     )
 
     job = Job.objects.create(

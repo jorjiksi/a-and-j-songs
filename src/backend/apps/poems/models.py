@@ -16,6 +16,7 @@ class Template(models.Model):
     title = models.CharField(max_length=255, verbose_name="Title")
     questions = models.JSONField(default=list, verbose_name="Questions")
     is_active = models.BooleanField(default=True, verbose_name="Active")
+    usage_count = models.PositiveIntegerField(default=0, verbose_name="Usage Count")
 
     class Meta:
         verbose_name = "Template"

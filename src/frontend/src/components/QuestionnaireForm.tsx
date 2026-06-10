@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { api } from "@/lib/api";
 import BtnPrimary from "./BtnPrimary";
+import ConfirmPayment from "./ConfirmPayment";
 import BtnSecondary from "./BtnSecondary";
 import Link from "next/link";
 
@@ -36,6 +37,7 @@ export default function QuestionnaireForm({ template, onBack }: Props) {
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const [showConfirm, setShowConfirm] = useState(false);
   const router = useRouter();
 
   function setAnswer(key: string, value: string) {
@@ -44,10 +46,14 @@ export default function QuestionnaireForm({ template, onBack }: Props) {
 
   const allAnswered = template.questions.every((q) => answers[q.key]?.trim());
 
-  async function handleSubmit(e: React.FormEvent) {
+  function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     if (!allAnswered) return;
     setError("");
+    setShowConfirm(true);
+  }
+
+  async function handleConfirm() {
     setLoading(true);
     try {
       const data = await api.post<{ questionnaire_id: string; job_id: string }>(
@@ -60,10 +66,25 @@ export default function QuestionnaireForm({ template, onBack }: Props) {
         router.push("/login");
       } else {
         setError("Something went wrong. Please try again.");
+        setShowConfirm(false);
       }
     } finally {
       setLoading(false);
     }
+  }
+
+  if (showConfirm) {
+    return (
+      <ConfirmPayment
+        tariff={2}
+        name="AI Poet"
+        price="$6.00"
+        duration="~20 min"
+        onConfirm={handleConfirm}
+        onCancel={() => setShowConfirm(false)}
+        loading={loading}
+      />
+    );
   }
 
   return (
